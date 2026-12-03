@@ -244,6 +244,7 @@ functions.
 - [clang-format](programs/clang-format.nix)
 - [clang-tidy](programs/clang-tidy.nix)
 - [cljfmt](programs/cljfmt.nix)
+- [cljstyle](programs/cljstyle.nix)
 - [cmake-format](programs/cmake-format.nix)
 - [csharpier](programs/csharpier.nix)
 - [cue](programs/cue.nix)

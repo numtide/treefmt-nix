@@ -7,7 +7,7 @@
 }:
 let
   cfg = config.programs.detekt;
-  # detekt 2 separates the input files with ':' (';' on Windows), detekt 1 with ','.
+  # detekt 2 separates paths with ':' (';' on Windows), detekt 1 with ','.
   separator = if lib.versionAtLeast (lib.getVersion cfg.package) "2" then ":" else ",";
 in
 {
@@ -42,6 +42,13 @@ in
       default = false;
       description = "Preconfigures detekt with a bunch of rules and some opinionated defaults for you. Allows additional provided configurations to override the defaults.";
     };
+
+    plugins = lib.mkOption {
+      type = lib.types.listOf lib.types.path;
+      default = [ ];
+      example = lib.literalExpression ''[ "''${my-rules}/share/java/rules.jar" ]'';
+      description = "Paths to jars with extra rule sets (`--plugins`).";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -49,7 +56,11 @@ in
       options =
         lib.optional (cfg.buildUponDefaultConfig) "--build-upon-default-config"
         ++ lib.optional (cfg.configFile != null) "--config"
-        ++ lib.optional (cfg.configFile != null) "${cfg.configFile}";
+        ++ lib.optional (cfg.configFile != null) "${cfg.configFile}"
+        ++ lib.optionals (cfg.plugins != [ ]) [
+          "--plugins"
+          (lib.concatStringsSep separator cfg.plugins)
+        ];
 
       command = pkgs.writeShellApplication {
         name = "detekt-wrapper";

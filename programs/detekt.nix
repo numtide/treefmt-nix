@@ -7,6 +7,8 @@
 }:
 let
   cfg = config.programs.detekt;
+  # detekt 2 separates the input files with ':' (';' on Windows), detekt 1 with ','.
+  separator = if lib.versionAtLeast (lib.getVersion cfg.package) "2" then ":" else ",";
 in
 {
   meta.maintainers = [
@@ -52,20 +54,15 @@ in
       command = pkgs.writeShellApplication {
         name = "detekt-wrapper";
         text = ''
-          # To pass the files to detect, they must be comma separated as follows: `detekt --input "a,b,c"`
-          # To build that string, we first skip all options passed to the wrapper and add them manually later.
+          # detekt takes the files as one value: `--input "a,b,c"` (detekt 1) or `--input "a:b:c"` (detekt 2).
+          # To build that value, we first skip all options passed to the wrapper and add them manually later.
           skipN="${toString (builtins.length config.settings.formatter.detekt.options)}"
           shift "$skipN"
 
-          # Join file paths into detekt's `--input "a,b,c"` format.
-          files=""
-          for f in "$@"; do
-            if [ -z "$files" ]; then
-              files="$f"
-            else
-              files="$files,$f"
-            fi
-          done
+          files=$(
+            IFS='${separator}'
+            printf '%s' "$*"
+          )
 
           exec ${lib.getExe cfg.package} \
               ${lib.escapeShellArgs config.settings.formatter.detekt.options} \

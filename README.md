@@ -328,6 +328,7 @@ functions.
 - [qmlformat](programs/qmlformat.nix)
 - [rstfmt](programs/rstfmt.nix)
 - [rubocop](programs/rubocop.nix)
+- [rubyfmt](programs/rubyfmt.nix)
 - [ruff-check](programs/ruff-check.nix)
 - [ruff-format](programs/ruff-format.nix)
 - [rufo](programs/rufo.nix)

@@ -259,6 +259,7 @@ functions.
 - [dnscontrol](programs/dnscontrol.nix)
 - [dockerfmt](programs/dockerfmt.nix)
 - [dockfmt](programs/dockfmt.nix)
+- [doctoc](programs/doctoc.nix)
 - [dos2unix](programs/dos2unix.nix)
 - [dprint](programs/dprint.nix)
 - [dscanner](programs/dscanner.nix)

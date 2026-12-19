@@ -326,6 +326,7 @@ functions.
 - [protolint](programs/protolint.nix)
 - [pyright](programs/pyright.nix)
 - [qmlformat](programs/qmlformat.nix)
+- [roc](programs/roc.nix)
 - [rstfmt](programs/rstfmt.nix)
 - [rubocop](programs/rubocop.nix)
 - [ruff-check](programs/ruff-check.nix)

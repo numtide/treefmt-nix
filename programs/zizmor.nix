@@ -14,6 +14,10 @@
         ".github/workflows/*.yaml"
         ".github/actions/**/*.yml"
         ".github/actions/**/*.yaml"
+        ".github/dependabot.yml"
+        ".github/dependabot.yaml"
+        ".pre-commit-config.yaml"
+        ".pre-commit-hooks.yaml"
       ];
     })
   ];

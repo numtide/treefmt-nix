@@ -15,7 +15,7 @@ in
     (mkFormatterModule {
       name = "sort";
       package = "coreutils";
-      includes = [ ];
+      includes = [ "*.txt" ];
     })
   ];
 

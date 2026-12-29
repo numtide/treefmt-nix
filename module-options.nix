@@ -156,7 +156,6 @@ let
         ];
       };
     };
-
   };
 in
 {
@@ -385,7 +384,7 @@ in
   # Config
   config.build = {
     inherit configFile;
-    devShell = pkgs.mkShell {
+    devShell = pkgs.mkShellNoCC {
       nativeBuildInputs = [ config.build.wrapper ] ++ (lib.attrValues config.build.programs);
     };
   };

@@ -2,5 +2,5 @@
 [formatter.sort]
 command = "sort-wrapper"
 excludes = []
-includes = []
+includes = ["*.txt"]
 options = []

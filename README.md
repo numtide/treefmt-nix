@@ -338,6 +338,7 @@ functions.
 - [shellcheck](programs/shellcheck.nix)
 - [shfmt](programs/shfmt.nix)
 - [sizelint](programs/sizelint.nix)
+- [sort](programs/sort.nix)
 - [sql-formatter](programs/sql-formatter.nix)
 - [sqlfluff-lint](programs/sqlfluff-lint.nix)
 - [sqlfluff](programs/sqlfluff.nix)

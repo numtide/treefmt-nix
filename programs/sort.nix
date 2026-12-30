@@ -48,7 +48,6 @@ in
         "month-sort"
         "human-numeric-sort"
         "numeric-sort"
-        "random-sort"
       ];
     };
   };

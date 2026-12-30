@@ -319,6 +319,7 @@ functions.
 - [oxfmt](programs/oxfmt.nix)
 - [oxipng](programs/oxipng.nix)
 - [packer](programs/packer.nix)
+- [pedantix](programs/pedantix.nix)
 - [perltidy](programs/perltidy.nix)
 - [php-cs-fixer](programs/php-cs-fixer.nix)
 - [pinact](programs/pinact.nix)

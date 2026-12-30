@@ -1,0 +1,3 @@
+package main
+
+main :: proc() {
